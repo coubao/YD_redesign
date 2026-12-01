@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+{% block extra_head %}
+  <link href="{{ url_for('static', filename='typing.css') }}?v=20261130" rel="stylesheet">
+{% endblock %}
+{% block content %}
+<main class="site-page typing-page">
+  <header class="site-container typing-page-header">
+    <a class="site-back-link" href="{{ url_for('resources') }}">返回留学资源</a>
+    <p class="site-overline">学习工具</p>
+    <h1>英文盲打练习</h1>
+    <p>从基础键位到学术表达，练习更流畅的英文输入。</p>
+  </header>
+
+  <section class="typing-band" aria-label="英文盲打练习工具">
+    <div class="site-container typing-layout">
+      <aside class="typing-sidebar" aria-label="课程列表">
+        <div class="typing-sidebar-heading">
+          <p class="site-overline">学习路径</p>
+          <h2>课程练习</h2>
+        </div>
+        <ol class="typing-lesson-list" id="typing-lessons"></ol>
+        <dl class="typing-overview">
+          <div><dt>已完成</dt><dd id="typing-completed">0 / 6</dd></div>
+          <div><dt>最佳速度</dt><dd id="typing-best">--</dd></div>
+        </dl>
+      </aside>
+
+      <div class="typing-tool">
+        <div class="typing-tool-top">
+          <div class="typing-mode" role="group" aria-label="练习模式">
+            <button type="button" id="typing-mode-lesson" class="is-active" aria-pressed="true">课程练习</button>
+            <button type="button" id="typing-mode-test" aria-pressed="false">限时测速</button>
+          </div>
+          <div class="typing-duration" id="typing-duration" role="group" aria-label="测速时长" hidden>
+            <button type="button" data-seconds="30" aria-pressed="false">30 秒</button>
+            <button type="button" data-seconds="60" class="is-active" aria-pressed="true">60 秒</button>
+            <button type="button" data-seconds="120" aria-pressed="false">120 秒</button>
+          </div>
+        </div>
+
+        <div class="typing-task-heading">
+          <div>
+            <p class="site-overline" id="typing-category">课程 01 / 06</p>
+            <h2 id="typing-title">基准键位</h2>
+            <p id="typing-subtitle">A S D F · J K L ;</p>
+          </div>
+          <span class="typing-next-key" id="typing-next-key" aria-live="off">下一个：A</span>
+        </div>
+
+        <dl class="typing-metrics" aria-label="本次练习成绩">
+          <div><dt>速度</dt><dd><span id="typing-wpm">0</span><small> WPM</small></dd></div>
+          <div><dt>正确率</dt><dd><span id="typing-accuracy">100</span><small> %</small></dd></div>
+          <div><dt id="typing-clock-label">用时</dt><dd id="typing-clock">00:00</dd></div>
+          <div><dt>进度</dt><dd><span id="typing-progress-value">0</span><small> %</small></dd></div>
+        </dl>
+        <progress class="typing-progress" id="typing-progress" max="100" value="0" aria-label="文本进度"></progress>
+
+        <div class="typing-target" id="typing-target" aria-hidden="true"></div>
+        <p class="typing-target-plain" id="typing-target-plain"></p>
+        <label class="typing-input-label" for="typing-input">输入区</label>
+        <textarea id="typing-input" rows="3" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" aria-describedby="typing-target-plain" placeholder="点击这里开始输入"></textarea>
+
+        <div class="typing-feedback" id="typing-feedback" role="status" aria-live="polite" hidden></div>
+        <div class="typing-actions">
+          <button type="button" class="typing-action typing-action-secondary" id="typing-reset">重新开始</button>
+          <button type="button" class="typing-action typing-action-primary" id="typing-next" hidden>下一课</button>
+        </div>
+
+        <div class="typing-keyboard-heading">
+          <h3>键位提示</h3>
+          <label class="typing-switch"><input type="checkbox" id="typing-show-keyboard" checked><span>显示键盘</span></label>
+        </div>
+        <div class="typing-keyboard" id="typing-keyboard" aria-hidden="true"></div>
+        <p class="typing-privacy">成绩仅保存在本机浏览器。</p>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="{{ url_for('static', filename='typing.js') }}?v=20261130" defer></script>
+{% endblock %}

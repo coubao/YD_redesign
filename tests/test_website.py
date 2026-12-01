@@ -30,6 +30,7 @@ class WebsiteTestCase(unittest.TestCase):
                      '/services/phd', '/cases', '/about', '/resources',
                      '/resources/destinations', '/resources/majors',
                      '/resources/careers', '/resources/application-process',
+                     '/resources/typing',
                      '/ranking', '/contact', '/booking'):
             with self.subTest(path=path):
                 response = self.client.get(path)
@@ -38,6 +39,15 @@ class WebsiteTestCase(unittest.TestCase):
 
         self.assertEqual(self.client.get('/services/unknown').status_code, 404)
         self.assertEqual(self.client.get('/resources/unknown').status_code, 404)
+
+    def test_typing_practice_is_linked_from_resources(self):
+        resources = self.client.get('/resources').data
+        self.assertIn(b'/resources/typing', resources)
+        page = self.client.get('/resources/typing').data
+        self.assertIn('英文盲打练习'.encode(), page)
+        self.assertIn(b'typing.js', page)
+        self.assertIn(b'typing.css', page)
+        self.assertNotIn('超哥留学'.encode(), page)
 
     def test_global_services_partner_mark_and_resource_brand_boundary(self):
         services = self.client.get('/services').data

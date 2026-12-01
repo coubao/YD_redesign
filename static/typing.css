@@ -1,0 +1,114 @@
+.typing-page-header { padding-top: 35px; padding-bottom: 37px; }
+.typing-page-header .site-back-link { margin-bottom: 18px; }
+.typing-page-header .site-overline { margin-bottom: 7px; }
+.typing-page-header h1 { font-size: 36px; margin-bottom: 8px; }
+.typing-page-header > p:last-child { color: var(--site-muted); margin: 0; }
+.typing-band { padding: 42px 0 76px; background: var(--site-tint); }
+.typing-layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); align-items: start; gap: 30px; }
+
+.typing-sidebar { min-width: 0; padding-top: 10px; }
+.typing-sidebar-heading .site-overline { margin-bottom: 5px; }
+.typing-sidebar-heading h2 { font-size: 22px; margin-bottom: 20px; }
+.typing-lesson-list { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--site-line); }
+.typing-lesson-list li { margin: 0; border-bottom: 1px solid var(--site-line); }
+.typing-lesson-list button { width: 100%; min-height: 64px; display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 10px 4px; border: 0; border-left: 3px solid transparent; background: transparent; color: var(--site-text); text-align: left; cursor: pointer; }
+.typing-lesson-list button:hover { color: var(--site-teal-dark); background: #e8f0ed; }
+.typing-lesson-list button.is-current { border-left-color: var(--site-teal); background: #e2eeea; color: var(--site-ink); }
+.typing-lesson-number { color: var(--site-coral); font-size: 12px; font-weight: 800; }
+.typing-lesson-name { min-width: 0; font-size: 15px; font-weight: 700; }
+.typing-lesson-done { color: var(--site-teal); font-size: 11px; font-weight: 700; white-space: nowrap; }
+.typing-overview { display: grid; gap: 13px; margin: 28px 0 0; padding-top: 20px; border-top: 2px solid var(--site-ink); }
+.typing-overview div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.typing-overview dt { color: var(--site-muted); font-size: 13px; font-weight: 600; }
+.typing-overview dd { margin: 0; color: var(--site-ink); font-size: 16px; font-weight: 800; white-space: nowrap; }
+
+.typing-tool { min-width: 0; padding: 26px 30px 20px; border: 1px solid var(--site-line); border-radius: 6px; background: #fff; box-shadow: 0 10px 26px rgba(24, 49, 58, .05); }
+.typing-tool-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; padding-bottom: 22px; border-bottom: 1px solid var(--site-line); }
+.typing-mode, .typing-duration { display: inline-flex; align-items: stretch; padding: 3px; border: 1px solid var(--site-line); border-radius: 5px; background: #f3f6f5; }
+.typing-mode button, .typing-duration button { min-height: 36px; padding: 7px 13px; border: 0; border-radius: 3px; background: transparent; color: var(--site-muted); font-size: 13px; font-weight: 700; white-space: nowrap; }
+.typing-mode button:hover, .typing-duration button:hover { color: var(--site-teal-dark); }
+.typing-mode button.is-active, .typing-duration button.is-active { background: #fff; color: var(--site-ink); box-shadow: 0 1px 4px rgba(24, 49, 58, .12); }
+.typing-duration[hidden] { display: none; }
+.typing-task-heading { display: flex; justify-content: space-between; align-items: center; gap: 18px; padding: 25px 0 18px; }
+.typing-task-heading .site-overline { margin-bottom: 4px; }
+.typing-task-heading h2 { font-size: 25px; margin: 0; }
+.typing-task-heading p:last-child { margin: 5px 0 0; color: var(--site-muted); font-size: 13px; }
+.typing-next-key { flex: 0 0 auto; color: var(--site-teal-dark); font-size: 13px; font-weight: 800; }
+.typing-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; border-top: 2px solid var(--site-teal); border-bottom: 1px solid var(--site-line); }
+.typing-metrics > div { min-width: 0; padding: 13px 12px 14px 0; }
+.typing-metrics > div + div { padding-left: 14px; border-left: 1px solid var(--site-line); }
+.typing-metrics dt { color: var(--site-muted); font-size: 12px; }
+.typing-metrics dd { margin: 5px 0 0; color: var(--site-ink); font-size: 25px; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.2; }
+.typing-metrics small { color: var(--site-muted); font-size: 12px; font-weight: 600; }
+.typing-progress { display: block; width: 100%; height: 5px; margin: 0 0 25px; border: 0; border-radius: 0; background: #e6eeeb; appearance: none; }
+.typing-progress::-webkit-progress-bar { background: #e6eeeb; }
+.typing-progress::-webkit-progress-value { background: var(--site-coral); }
+.typing-progress::-moz-progress-bar { background: var(--site-coral); }
+.typing-target { min-height: 154px; padding: 21px 23px; border: 1px solid var(--site-line); border-left: 3px solid var(--site-teal); background: #f9fbfa; color: #5b6e74; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 20px; line-height: 1.8; white-space: pre-wrap; overflow-wrap: anywhere; }
+.typing-target-plain { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.typing-target span { border-radius: 2px; }
+.typing-target .is-correct { color: var(--site-teal-dark); background: #e3f1eb; }
+.typing-target .is-wrong { color: #9e382f; background: #ffe4de; }
+.typing-target .is-current { color: var(--site-ink); box-shadow: inset 0 -2px var(--site-coral); }
+.typing-input-label { display: block; margin: 18px 0 7px; color: var(--site-ink); font-size: 13px; font-weight: 800; }
+.typing-tool textarea { display: block; width: 100%; min-height: 86px; resize: vertical; padding: 12px 14px; border: 1px solid #b9cbc7; border-radius: 4px; background: #fff; color: var(--site-ink); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 16px; line-height: 1.65; }
+.typing-tool textarea:disabled { background: #f5f7f6; color: var(--site-muted); }
+.typing-tool textarea::placeholder { color: #8a9a9e; }
+.typing-feedback { margin-top: 14px; padding: 10px 13px; border-left: 3px solid var(--site-teal); background: #eaf4ef; color: var(--site-ink); font-size: 14px; font-weight: 700; }
+.typing-feedback[hidden] { display: none; }
+.typing-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 17px; }
+.typing-action { min-height: 40px; padding: 8px 15px; border: 1px solid var(--site-teal); border-radius: 4px; font-size: 13px; font-weight: 800; cursor: pointer; }
+.typing-action-secondary { background: #fff; color: var(--site-teal-dark); }
+.typing-action-secondary:hover { background: #edf5f2; }
+.typing-action-primary { background: var(--site-teal); color: #fff; }
+.typing-action-primary:hover { background: var(--site-teal-dark); }
+.typing-actions button[hidden] { display: none; }
+.typing-keyboard-heading { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin: 31px 0 12px; padding-top: 20px; border-top: 1px solid var(--site-line); }
+.typing-keyboard-heading h3 { margin: 0; font-size: 15px; }
+.typing-switch { display: inline-flex; align-items: center; gap: 7px; color: var(--site-muted); font-size: 12px; cursor: pointer; white-space: nowrap; }
+.typing-switch input { accent-color: var(--site-teal); }
+.typing-keyboard { display: grid; justify-content: center; gap: 5px; padding: 16px 7px; border-radius: 5px; background: #e8efed; --typing-key-size: clamp(18px, 3.3vw, 41px); }
+.typing-keyboard[hidden] { display: none; }
+.typing-key-row { display: flex; justify-content: center; gap: 5px; }
+.typing-key { display: grid; place-items: center; width: var(--typing-key-size); height: var(--typing-key-size); flex: 0 0 auto; border: 1px solid #c8d6d2; border-bottom-width: 2px; border-radius: 4px; background: #fff; color: var(--site-text); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: clamp(10px, 1vw, 13px); font-weight: 700; }
+.typing-key.is-next { border-color: var(--site-coral); background: #fff1eb; color: #843f34; }
+.typing-key.is-shift { width: calc(var(--typing-key-size) * 1.7); }
+.typing-key.is-space { width: calc(var(--typing-key-size) * 5); max-width: 45%; }
+.typing-privacy { margin: 12px 0 0; color: var(--site-muted); font-size: 12px; }
+
+@media (max-width: 900px) {
+  .typing-layout { grid-template-columns: 1fr; gap: 24px; }
+  .typing-sidebar { padding-top: 0; }
+  .typing-sidebar-heading h2 { margin-bottom: 12px; }
+  .typing-lesson-list { display: flex; gap: 8px; overflow-x: auto; border: 0; padding-bottom: 4px; }
+  .typing-lesson-list li { flex: 0 0 138px; border: 1px solid var(--site-line); border-radius: 4px; }
+  .typing-lesson-list button { min-height: 58px; padding: 8px; gap: 4px; grid-template-columns: 22px minmax(0, 1fr); }
+  .typing-lesson-done { grid-column: 2; }
+  .typing-overview { display: flex; gap: 30px; margin-top: 13px; padding-top: 12px; }
+  .typing-overview div { gap: 7px; }
+}
+
+@media (max-width: 600px) {
+  .typing-page-header { padding-top: 25px; padding-bottom: 28px; }
+  .typing-page-header h1 { font-size: 29px; }
+  .typing-page-header > p:last-child { font-size: 14px; }
+  .typing-band { padding: 24px 0 48px; }
+  .typing-tool { padding: 17px 15px; }
+  .typing-tool-top { padding-bottom: 16px; }
+  .typing-mode, .typing-duration { width: 100%; }
+  .typing-mode button, .typing-duration button { flex: 1; }
+  .typing-task-heading { padding: 18px 0 14px; }
+  .typing-task-heading h2 { font-size: 21px; }
+  .typing-next-key { font-size: 11px; }
+  .typing-metrics dd { font-size: 20px; }
+  .typing-metrics > div { padding: 11px 6px 12px 0; }
+  .typing-metrics > div + div { padding-left: 6px; }
+  .typing-target { min-height: 135px; padding: 15px; font-size: 17px; line-height: 1.7; }
+  .typing-keyboard { gap: 3px; padding: 10px 3px; }
+  .typing-key-row { gap: 2px; }
+  .typing-key { font-size: 10px; }
+}
+
+@media (max-width: 360px) {
+  .typing-keyboard { --typing-key-size: 16px; }
+}

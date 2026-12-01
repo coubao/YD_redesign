@@ -752,6 +752,11 @@ def resources():
                            title='留学资源 | 瀛动教育')
 
 
+@app.get('/resources/typing')
+def typing_practice():
+    return render_template('typing.html', title='英文盲打练习 | 瀛动教育')
+
+
 @app.get('/resources/<slug>')
 def resource_detail(slug):
     guide = next((item for item in RESOURCE_GUIDES if item['slug'] == slug), None)
