@@ -167,6 +167,29 @@ class WebsiteTestCase(unittest.TestCase):
         finally:
             app.config['TESTING'] = True
 
+    def test_recent_cases_show_cycle_and_supported_outcomes(self):
+        recent = self.client.get('/cases?q=2026%20Fall').data
+        self.assertIn('AP 跨地区申请'.encode(), recent)
+        self.assertIn('普高商科申请'.encode(), recent)
+        self.assertIn('机器人与工程实践'.encode(), recent)
+        self.assertNotIn('环境工程：项目经历'.encode(), recent)
+
+        checks = (
+            ('undergraduate-2026-policy-ap', '北卡罗来纳大学教堂山分校'),
+            ('undergraduate-2026-business-regular-high-school', '罗格斯大学'),
+            ('undergraduate-2026-robotics-galveston', 'Galveston 校区'),
+            ('undergraduate-2025-biochemistry-ap', '生物化学与分子生物学'),
+            ('undergraduate-2025-environmental-engineering-ap', '$128,000'),
+        )
+        for slug, result in checks:
+            with self.subTest(slug=slug):
+                response = self.client.get(f'/cases/{slug}')
+                self.assertEqual(response.status_code, 200)
+                self.assertIn(result.encode(), response.data)
+                self.assertNotIn('学生：'.encode(), response.data)
+                self.assertNotIn(b'.pdf', response.data)
+                self.assertNotIn(b'.xlsx', response.data)
+
     def test_review_required_claims_are_not_on_primary_pages(self):
         for path in ('/', '/services', '/about'):
             with self.subTest(path=path):

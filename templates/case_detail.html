@@ -3,7 +3,7 @@
 <main id="main-content" class="site-page">
   <header class="site-page-header site-container">
     <a class="site-back-link" href="{{ url_for('cases') }}">← 返回案例</a>
-    <p class="site-overline">{{ case.stage }}申请案例</p>
+    <p class="site-overline">{% if case.cycle %}{{ case.cycle }} · {% endif %}{{ case.stage }}申请案例</p>
     <h1>{{ case.title }}</h1>
     <p>以下为去除学生姓名后的案例资料。背景与结果仅供参考，不构成录取承诺。</p>
   </header>

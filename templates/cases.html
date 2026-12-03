@@ -25,7 +25,7 @@
       <div class="site-case-grid">
         {% for case in cases %}
         <a class="site-case-card" href="{{ url_for('case_detail', slug=case.slug) }}">
-          <span class="site-overline">{{ case.stage }}申请</span>
+          <span class="site-overline">{% if case.cycle %}{{ case.cycle }} · {% endif %}{{ case.stage }}申请</span>
           <h2>{{ case.title }}</h2>
           <p>{{ case.background }}</p>
           <p class="site-case-result">录取：{{ case.outcomes[0] }}{% if case.outcomes|length > 1 %} 等{% endif %}</p>

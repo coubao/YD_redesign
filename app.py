@@ -779,7 +779,7 @@ def cases():
         results = tuple(item for item in results if item['stage'] == stage)
     if query:
         results = tuple(item for item in results if query.casefold() in
-                        ' '.join((item['title'], item['background'],
+                        ' '.join((item.get('cycle', ''), item['title'], item['background'],
                                   item['academics'], item['experience'],
                                   item['insight'], *item['outcomes'])).casefold())
     return render_template('cases.html', cases=results, stage=stage, query=query,
