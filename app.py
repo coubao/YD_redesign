@@ -782,7 +782,21 @@ def cases():
                         ' '.join((item.get('cycle', ''), item['title'], item['background'],
                                   item['academics'], item['experience'],
                                   item['insight'], *item['outcomes'])).casefold())
-    return render_template('cases.html', cases=results, stage=stage, query=query,
+    def case_sort_key(item):
+        cycle = item.get('cycle', '')
+        year, _, term = cycle.partition(' ')
+        return (int(year) if year.isdigit() else 0,
+                {'Spring': 0, 'Fall': 1}.get(term, 0))
+
+    results = sorted(results, key=case_sort_key, reverse=True)
+    per_page = 20
+    total_pages = max(1, (len(results) + per_page - 1) // per_page)
+    raw_page = request.args.get('page', '1')
+    page = int(raw_page) if raw_page.isascii() and raw_page.isdigit() and len(raw_page) <= 5 else 1
+    page = min(max(page, 1), total_pages)
+    page_cases = results[(page - 1) * per_page:page * per_page]
+    return render_template('cases.html', cases=page_cases, total_count=len(results),
+                           page=page, total_pages=total_pages, stage=stage, query=query,
                            stages=stages,
                            title='申请案例 | 瀛动教育')
 

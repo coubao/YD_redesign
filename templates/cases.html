@@ -21,7 +21,7 @@
         {% if stage or query %}<a class="site-clear-link" href="{{ url_for('cases') }}">清除筛选</a>{% endif %}
       </form>
       {% if cases %}
-      <p class="site-case-count">找到 {{ cases|length }} 个案例</p>
+      <p class="site-case-count">找到 {{ total_count }} 个案例</p>
       <div class="site-case-grid">
         {% for case in cases %}
         <a class="site-case-card" href="{{ url_for('case_detail', slug=case.slug) }}">
@@ -33,6 +33,13 @@
         </a>
         {% endfor %}
       </div>
+      {% if total_pages > 1 %}
+      <nav class="site-pagination" aria-label="案例分页">
+        {% if page > 1 %}<a href="{{ url_for('cases', stage=stage, q=query, page=page-1) }}">上一页</a>{% endif %}
+        <span>第 {{ page }} / {{ total_pages }} 页</span>
+        {% if page < total_pages %}<a href="{{ url_for('cases', stage=stage, q=query, page=page+1) }}">下一页</a>{% endif %}
+      </nav>
+      {% endif %}
       {% else %}
       <p class="site-empty-state">没有符合当前条件的案例，试试其他筛选条件。</p>
       {% endif %}

@@ -156,7 +156,8 @@ class WebsiteTestCase(unittest.TestCase):
         try:
             response = self.client.get('/cases')
             self.assertEqual(response.status_code, 200)
-            self.assertIn('IB 物理方向'.encode(), response.data)
+            self.assertIn('找到 58 个案例'.encode(), response.data)
+            self.assertIn('法医学：两项研究'.encode(), response.data)
             self.assertNotIn('内容草稿'.encode(), response.data)
             detail = self.client.get('/cases/masters-law-ip')
             self.assertEqual(detail.status_code, 200)
@@ -215,6 +216,12 @@ class WebsiteTestCase(unittest.TestCase):
         self.assertIn('法医学：两项研究'.encode(), recent)
         self.assertNotIn('2020 Fall'.encode(), recent)
         rendered = self.client.get('/cases').data
+        self.assertIn('案例分页'.encode(), rendered)
+        self.assertIn('第 1 / 3 页'.encode(), rendered)
+        self.assertNotIn('2020 Fall'.encode(), rendered)
+        second = self.client.get('/cases?page=2').data
+        self.assertIn('第 2 / 3 页'.encode(), second)
+        self.assertIn('2020 Fall'.encode(), second)
         for name in ('赵弈蕾', '郭雨生', '李洋', '张钰', '李慧珍',
                      '钱睿怡', '武韬熠', '朱纪伦', 'Liu Xucan'):
             self.assertNotIn(name.encode(), rendered)
