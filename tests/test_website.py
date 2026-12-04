@@ -3,6 +3,7 @@ import unittest
 from pathlib import Path
 
 from app import app, db, load_school_profiles
+from website_content import CASES
 
 
 class WebsiteTestCase(unittest.TestCase):
@@ -189,6 +190,34 @@ class WebsiteTestCase(unittest.TestCase):
                 self.assertNotIn('学生：'.encode(), response.data)
                 self.assertNotIn(b'.pdf', response.data)
                 self.assertNotIn(b'.xlsx', response.data)
+
+    def test_new_case_sources_are_deduplicated_and_anonymized(self):
+        slugs = [case['slug'] for case in CASES]
+        self.assertEqual(len(slugs), len(set(slugs)))
+        self.assertEqual(len(CASES), 58)
+
+        checks = (
+            ('masters-2026-forensic-science', '新加坡国立大学法医学硕士'),
+            ('masters-2026-law-llm-hong-kong', '香港中文大学国际经济法'),
+            ('masters-2026-business-analytics-english', '香港科技大学商业分析'),
+            ('phd-computer-vision-cuhk-shenzhen', '一篇论文已发表'),
+            ('undergraduate-2020-business-pathway', '衔接项目'),
+            ('undergraduate-2022-ireland-foundation', '预科项目'),
+            ('undergraduate-transfer-2022-biomedical', '本科转学'),
+        )
+        for slug, result in checks:
+            with self.subTest(slug=slug):
+                response = self.client.get(f'/cases/{slug}')
+                self.assertEqual(response.status_code, 200)
+                self.assertIn(result.encode(), response.data)
+
+        recent = self.client.get('/cases?q=2026%20Fall').data
+        self.assertIn('法医学：两项研究'.encode(), recent)
+        self.assertNotIn('2020 Fall'.encode(), recent)
+        rendered = self.client.get('/cases').data
+        for name in ('赵弈蕾', '郭雨生', '李洋', '张钰', '李慧珍',
+                     '钱睿怡', '武韬熠', '朱纪伦', 'Liu Xucan'):
+            self.assertNotIn(name.encode(), rendered)
 
     def test_review_required_claims_are_not_on_primary_pages(self):
         for path in ('/', '/services', '/about'):
