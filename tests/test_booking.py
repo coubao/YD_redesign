@@ -143,16 +143,54 @@ class BookingTestCase(unittest.TestCase):
         self.assertIn('本次咨询后，如果Grace老师的判断符合您的认可'.encode(), response.data)
         self.assertEqual(response.data.count(b'name="post_consultation_status"'), 5)
 
-    def test_monday_morning_and_sunday_are_recurring_placeholders(self):
+    def test_weekends_are_recurring_placeholders_and_weekdays_are_open(self):
         monday = datetime(2026, 9, 7).date()
-        sunday = datetime(2026, 9, 13).date()
+        for offset in range(7):
+            day = monday + timedelta(days=offset)
+            for slot in BOOKING_TIME_SLOTS:
+                with self.subTest(day=day, slot=slot):
+                    self.assertEqual(
+                        recurring_placeholder_name(day, slot),
+                        'XX同学' if offset >= 5 else '',
+                    )
 
-        self.assertEqual(recurring_placeholder_name(monday, '09:30-10:30'), 'XX同学')
-        self.assertEqual(recurring_placeholder_name(monday, '11:00-12:00'), 'XX同学')
-        self.assertEqual(recurring_placeholder_name(monday, '14:00-15:00'), '')
-        self.assertEqual(recurring_placeholder_name(monday, '15:30-16:30'), '')
-        for slot in BOOKING_TIME_SLOTS:
-            self.assertEqual(recurring_placeholder_name(sunday, slot), 'XX同学')
+    def test_weekend_slots_are_blocked_without_changing_existing_bookings(self):
+        days = build_booking_days()
+        saturday = next(day['value'] for day in days if datetime.fromisoformat(day['value']).weekday() == 5)
+        sunday = next(day['value'] for day in days if datetime.fromisoformat(day['value']).weekday() == 6)
+        booked_slot = BOOKING_TIME_SLOTS[0]
+        booking = self.add_booking(booking_date=saturday, time_slot=booked_slot)
+
+        statuses = build_slot_status_map([saturday, sunday])
+
+        self.assertEqual(Booking.query.count(), 1)
+        self.assertEqual(db.session.get(Booking, booking.id).name, '测试同学')
+        self.assertEqual(statuses[saturday][booked_slot]['label'], '已预约')
+        for day in (saturday, sunday):
+            for slot in BOOKING_TIME_SLOTS:
+                with self.subTest(day=day, slot=slot):
+                    self.assertEqual(statuses[day][slot]['state'], 'booked')
+                    self.assertTrue(statuses[day][slot]['disabled'])
+
+        response = self.client.get(
+            '/booking/details',
+            query_string={'booking_date': sunday, 'time_slot': BOOKING_TIME_SLOTS[0]},
+        )
+        self.assertEqual(response.status_code, 400)
+
+    def test_monday_morning_slots_are_bookable(self):
+        monday = next(
+            day['value'] for day in build_booking_days()
+            if datetime.fromisoformat(day['value']).weekday() == 0
+        )
+        for slot in BOOKING_TIME_SLOTS[:2]:
+            with self.subTest(slot=slot):
+                self.assertEqual(build_slot_status_map([monday])[monday][slot]['state'], 'available')
+                response = self.client.get(
+                    '/booking/details',
+                    query_string={'booking_date': monday, 'time_slot': slot},
+                )
+                self.assertEqual(response.status_code, 200)
 
     def test_minimum_notice_is_calculated_from_slot_start(self):
         now = datetime(2026, 8, 29, 11, 1)

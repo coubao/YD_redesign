@@ -243,15 +243,7 @@ def build_booking_days(days_count=BOOKING_ADVANCE_DAYS):
 
 
 def recurring_placeholder_name(day_date, slot):
-    weekday = day_date.weekday()
-    slot_start, _ = parse_booking_slot(slot)
-    is_morning = slot_start < 12 * 60
-
-    if weekday == 6:
-        return 'XX同学'
-    if weekday == 0 and is_morning:
-        return 'XX同学'
-    return ''
+    return 'XX同学' if day_date.weekday() >= 5 else ''
 
 
 def build_calendar_months(available_days):
@@ -342,15 +334,15 @@ def build_slot_status_map(day_values):
             placeholder_name = recurring_placeholder_name(day_date, slot)
             exact_booking = booking_records.get(day_value, {}).get(slot)
 
-            if placeholder_name:
-                state = 'booked'
-                label = f'{placeholder_name}已预约'
-            elif exact_booking:
+            if exact_booking:
                 state = 'booked'
                 if exact_booking.status == BOOKING_STATUS_MANUAL_BLOCK:
                     label = f'{exact_booking.name or "XX同学"}已预约'
                 else:
                     label = '已预约'
+            elif placeholder_name:
+                state = 'booked'
+                label = f'{placeholder_name}已预约'
             elif day_value < today_value:
                 state = 'past'
                 label = '已过期'
