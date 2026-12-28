@@ -4,6 +4,7 @@ from pathlib import Path
 
 from app import app, db, load_school_profiles
 from website_content import CASES
+from masters_content import MASTERS_REVIEWED_ON, MASTERS_SUBJECTS
 
 
 class WebsiteTestCase(unittest.TestCase):
@@ -32,6 +33,8 @@ class WebsiteTestCase(unittest.TestCase):
                      '/resources/destinations', '/resources/majors',
                      '/resources/careers', '/resources/application-process',
                      '/resources/typing',
+                     '/resources/masters', '/resources/masters/computer-science',
+                     '/resources/masters/data-science', '/resources/masters/finance',
                      '/ranking', '/contact', '/booking'):
             with self.subTest(path=path):
                 response = self.client.get(path)
@@ -40,6 +43,32 @@ class WebsiteTestCase(unittest.TestCase):
 
         self.assertEqual(self.client.get('/services/unknown').status_code, 404)
         self.assertEqual(self.client.get('/resources/unknown').status_code, 404)
+        self.assertEqual(self.client.get('/resources/masters/unknown').status_code, 404)
+
+    def test_masters_guides_use_official_sources_and_clear_review_scope(self):
+        resources = self.client.get('/resources').data
+        self.assertIn(b'/resources/masters', resources)
+        hub = self.client.get('/resources/masters').data
+        self.assertIn(MASTERS_REVIEWED_ON.encode(), hub)
+        self.assertNotIn(b'forwardpathway.com', hub.lower())
+
+        self.assertEqual(len(MASTERS_SUBJECTS), 3)
+        for subject in MASTERS_SUBJECTS:
+            with self.subTest(subject=subject['slug']):
+                path = f"/resources/masters/{subject['slug']}"
+                self.assertIn(path.encode(), resources)
+                page = self.client.get(path).data
+                self.assertIn(MASTERS_REVIEWED_ON.encode(), page)
+                self.assertIn('院校原始资料'.encode(), page)
+                self.assertNotIn(b'forwardpathway.com', page.lower())
+                self.assertNotIn('超哥留学'.encode(), page)
+                self.assertEqual(len(subject['programs']), 2)
+                for program in subject['programs']:
+                    self.assertIn(program['school'].encode(), page)
+                    self.assertTrue(program['sources'])
+                    for _, url in program['sources']:
+                        self.assertTrue(url.startswith('https://'))
+                        self.assertNotIn('forwardpathway.com', url)
 
     def test_typing_practice_is_linked_from_resources(self):
         resources = self.client.get('/resources').data

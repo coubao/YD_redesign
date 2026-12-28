@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block content %}
+<main id="main-content" class="site-page">
+  <header class="site-page-header site-container">
+    <a class="site-back-link" href="{{ url_for('masters_resources') }}">← 返回硕士专业申请</a>
+    <p class="site-overline">{{ subject.english }} · 硕士专业申请</p>
+    <h1>{{ subject.title }}</h1>
+    <p>{{ subject.summary }}</p>
+    <p class="site-masters-meta">资料核对：{{ reviewed_on }} · 院校要求与费用会变化，请在提交前打开原始招生页再次确认。</p>
+  </header>
+
+  <section class="site-band site-band-tint">
+    <div class="site-container site-article-layout">
+      <article class="site-article-body">
+        <section>
+          <p class="site-overline">申请准备</p>
+          <h2>先检查自己的证据</h2>
+          <ol class="site-masters-list">{% for item in subject.preparation %}<li>{{ item }}</li>{% endfor %}</ol>
+        </section>
+        <section>
+          <p class="site-overline">院校示例</p>
+          <h2>对照具体项目</h2>
+          <p>以下只选取两所院校作为要求对照，不代表推荐顺序或录取概率。</p>
+          {% for program in subject.programs %}
+          <div class="site-masters-program">
+            <div class="site-masters-program-heading"><div><span class="site-overline">{{ '%02d' % loop.index }} · {{ program.school }}</span><h3>{{ program.name }}</h3></div><span class="site-masters-cycle">2027 秋季参考</span></div>
+            <dl class="site-masters-facts">
+              <div><dt>申请时间</dt><dd>{{ program.deadline }}</dd></div>
+              <div><dt>学术基础</dt><dd>{{ program.background }}</dd></div>
+              <div><dt>考试与语言</dt><dd>{{ program.tests }}</dd></div>
+              <div><dt>材料</dt><dd>{{ program.materials }}</dd></div>
+              <div><dt>费用</dt><dd>{{ program.cost }}</dd></div>
+            </dl>
+            <div class="site-masters-sources"><strong>院校原始资料</strong>{% for label, url in program.sources %}<a href="{{ url }}" target="_blank" rel="noopener noreferrer">{{ label }} ↗</a>{% endfor %}</div>
+          </div>
+          {% endfor %}
+        </section>
+      </article>
+      <aside class="site-article-aside">
+        <h2>选校前想清楚</h2>
+        <ol>{% for question in subject.questions %}<li>{{ question }}</li>{% endfor %}</ol>
+        <p>截止日期、语言豁免、考试和费用均以目标院校最终公布及申请系统为准。</p>
+        <a class="site-button site-button-dark" href="{{ url_for('booking') }}">预约咨询</a>
+      </aside>
+    </div>
+  </section>
+</main>
+{% endblock %}

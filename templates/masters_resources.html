@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+<main id="main-content" class="site-page">
+  <header class="site-page-header site-container">
+    <a class="site-back-link" href="{{ url_for('resources') }}">← 返回留学资源</a>
+    <p class="site-overline">硕士专业申请</p>
+    <h1>按专业核对申请准备。</h1>
+    <p>从课程基础、材料和截止日期入手，再比较具体项目。以下是院校官方信息的精选示例，不是完整项目名录。</p>
+    <p class="site-masters-meta">资料核对：{{ reviewed_on }} · 以院校当季招生页面为准</p>
+  </header>
+  <section class="site-band site-band-tint">
+    <div class="site-container">
+      <div class="site-resource-grid">
+        {% for subject in subjects %}
+        <a href="{{ url_for('masters_subject', slug=subject.slug) }}"><span>{{ subject.english }}</span><h3>{{ subject.title }}</h3><p>{{ subject.summary }}</p><strong class="site-resource-action">阅读指南 →</strong></a>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+</main>
+{% endblock %}

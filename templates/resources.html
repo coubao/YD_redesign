@@ -20,6 +20,17 @@
 
   <section class="site-band site-band-white">
     <div class="site-container">
+      <div class="site-heading-row"><div><p class="site-overline">硕士专业申请</p><h2>先看专业，再查项目</h2></div><a class="site-text-link" href="{{ url_for('masters_resources') }}">查看全部专业指南 <span aria-hidden="true">→</span></a></div>
+      <div class="site-resource-grid">
+        {% for subject in masters_subjects %}
+        <a href="{{ url_for('masters_subject', slug=subject.slug) }}"><span>{{ subject.english }}</span><h3>{{ subject.title }}</h3><p>{{ subject.summary }}</p><strong class="site-resource-action">查看申请要求 →</strong></a>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section class="site-band site-band-tint">
+    <div class="site-container">
       <p class="site-overline">实用工具</p>
       <h2>继续查找与练习</h2>
       <div class="site-resource-grid">

@@ -32,6 +32,7 @@ from intake_schema import (
     validate_intake_data,
 )
 from website_content import CASES, RESOURCE_GUIDES, SERVICES
+from masters_content import MASTERS_REVIEWED_ON, MASTERS_SUBJECTS
 
 app = Flask(__name__)
 app.config['SECRET_KEY'] = os.environ.get('SECRET_KEY', 'change-me-in-production')
@@ -741,12 +742,30 @@ def about():
 @app.get('/resources')
 def resources():
     return render_template('resources.html', guides=RESOURCE_GUIDES,
+                           masters_subjects=MASTERS_SUBJECTS,
                            title='留学资源 | 瀛动教育')
 
 
 @app.get('/resources/typing')
 def typing_practice():
     return render_template('typing.html', title='英文盲打练习 | 瀛动教育')
+
+
+@app.get('/resources/masters')
+def masters_resources():
+    return render_template('masters_resources.html', subjects=MASTERS_SUBJECTS,
+                           reviewed_on=MASTERS_REVIEWED_ON,
+                           title='硕士专业申请 | 留学资源 | 瀛动教育')
+
+
+@app.get('/resources/masters/<slug>')
+def masters_subject(slug):
+    subject = next((item for item in MASTERS_SUBJECTS if item['slug'] == slug), None)
+    if subject is None:
+        abort(404)
+    return render_template('masters_subject.html', subject=subject,
+                           reviewed_on=MASTERS_REVIEWED_ON,
+                           title=f"{subject['title']}硕士申请 | 留学资源 | 瀛动教育")
 
 
 @app.get('/resources/<slug>')

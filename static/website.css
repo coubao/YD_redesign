@@ -113,6 +113,21 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .site-article-aside ol { padding-left: 20px; line-height: 1.75; }
 .site-article-aside li { margin-bottom: 12px; }
 .site-article-aside p { color: var(--site-muted); font-size: 13px; }
+.site-masters-meta { margin-top: 18px; color: var(--site-muted); font-size: 13px !important; }
+.site-masters-list { padding-left: 21px; line-height: 1.8; font-size: 16px; }
+.site-masters-list li { margin-bottom: 12px; padding-left: 3px; }
+.site-masters-program { padding: 24px 0 30px; border-top: 1px solid var(--site-line); }
+.site-masters-program-heading { display: flex; align-items: start; justify-content: space-between; gap: 16px; }
+.site-masters-program-heading .site-overline { display: block; margin-bottom: 6px; }
+.site-masters-program-heading h3 { font-size: 21px; margin-bottom: 20px; }
+.site-masters-cycle { color: var(--site-teal); font-size: 12px; font-weight: 700; white-space: nowrap; }
+.site-masters-facts { margin: 0; }
+.site-masters-facts div { display: grid; grid-template-columns: 95px minmax(0, 1fr); gap: 14px; padding: 10px 0; border-bottom: 1px solid var(--site-line); }
+.site-masters-facts dt { color: var(--site-ink); font-size: 14px; font-weight: 700; }
+.site-masters-facts dd { margin: 0; line-height: 1.7; font-size: 14px; }
+.site-masters-sources { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: baseline; padding-top: 16px; font-size: 13px; }
+.site-masters-sources strong { color: var(--site-ink); }
+.site-masters-sources a { color: var(--site-teal); font-weight: 700; }
 .site-college-filters { display: grid; grid-template-columns: minmax(220px, 2fr) minmax(120px, 1fr) minmax(160px, 1fr) auto auto; align-items: end; gap: 12px; margin-bottom: 34px; }
 .site-college-filters label { display: grid; gap: 7px; color: var(--site-ink); font-size: 13px; font-weight: 700; }
 .site-college-filters input, .site-college-filters select { width: 100%; height: 44px; min-width: 0; padding: 8px 11px; border: 1px solid var(--site-line); border-radius: 4px; background: #fff; color: var(--site-ink); }
@@ -303,6 +318,9 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   .site-service-card { min-height: 235px; }
   .site-feature-panel { margin-top: 25px; }
   .site-feature-panel > div { grid-template-columns: 34px 70px 1fr; }
+  .site-masters-program-heading { display: block; }
+  .site-masters-cycle { display: block; margin: -6px 0 12px; }
+  .site-masters-facts div { grid-template-columns: 1fr; gap: 3px; }
   .site-process-list { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .site-next-step .site-button { margin-top: 20px; }
   .site-about-photo { max-width: 420px; }
